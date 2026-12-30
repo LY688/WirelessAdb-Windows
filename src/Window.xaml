@@ -1,0 +1,280 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource AppTitle}" Width="434" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Background="White" Foreground="#182437"
+        FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <Window.Resources>
+        <Style TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#536175"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Tab" Background="Transparent" CornerRadius="7" BorderThickness="1" BorderBrush="Transparent">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="#134DAD"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Tab" Property="Background" Value="White"/>
+                                <Setter TargetName="Tab" Property="BorderBrush" Value="#DCE4F0"/>
+                                <Setter Property="Foreground" Value="#155BD9"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Tab" Property="BorderBrush" Value="#2866ED"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Foreground" Value="#142339"/>
+            <Setter Property="CaretBrush" Value="#185DDF"/>
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="MaxLength" Value="64"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="InputMethod.IsInputMethodEnabled" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Box" CornerRadius="8" Background="White" BorderThickness="1" BorderBrush="#CFD7E4">
+                            <Grid Margin="12,0">
+                                <TextBlock x:Name="Hint" Margin="2,0,0,0" Text="{TemplateBinding Tag}" Visibility="Collapsed"
+                                           FontSize="15" Foreground="#8390A4" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" Focusable="False"
+                                              HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter TargetName="Hint" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#8C9DB6"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#2468E8"/>
+                                <Setter TargetName="Box" Property="BorderThickness" Value="2"/>
+                                <Setter TargetName="Box" Property="Padding" Value="0"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Box" Property="Background" Value="#F5F7FB"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="#1D5EE0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Face" CornerRadius="8" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Face" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Face" Property="Opacity" Value="0.78"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Face" Property="Opacity" Value="0.65"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="FieldTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,7"/>
+        </Style>
+    </Window.Resources>
+    <StackPanel Margin="25,21,25,20" MaxWidth="368">
+        <StackPanel x:Name="Fields">
+            <Border Background="#F0F3F8" CornerRadius="10" Padding="4" Height="48">
+                <UniformGrid Columns="4">
+                    <RadioButton x:Name="ReceiveTab" AutomationProperties.Name="{DynamicResource ReceiveTabLabel}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock VerticalAlignment="Center" Text="{DynamicResource ReceiveTabLabel}"/>
+                            <Ellipse x:Name="ReceiveDot" Width="8" Height="8" Margin="6,0,0,0" VerticalAlignment="Center" Fill="#A9B6C8"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="ConnectTab" Content="{DynamicResource ConnectTabLabel}" AutomationProperties.Name="{DynamicResource ConnectTabLabel}"/>
+                    <RadioButton x:Name="PairTab" Content="{DynamicResource PairTabLabel}" AutomationProperties.Name="{DynamicResource PairTabLabel}"/>
+                    <RadioButton x:Name="DevicesTab" AutomationProperties.Name="{DynamicResource DevicesTabLabel}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock VerticalAlignment="Center" Text="{DynamicResource DevicesTabLabel}"/>
+                            <Border Margin="4,0,0,0" CornerRadius="9" Background="#E4EDFE" MinWidth="18" Height="19" Padding="3,0">
+                                <TextBlock x:Name="Badge" Text="–" FontSize="12" Foreground="#1758C4" HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" ToolTip="{DynamicResource ConnectedCount}"/>
+                            </Border>
+                        </StackPanel>
+                    </RadioButton>
+                </UniformGrid>
+            </Border>
+            <StackPanel x:Name="Editor">
+            <Grid Margin="0,22,0,0">
+                <TextBlock Text="{DynamicResource PhoneIp}" Style="{StaticResource FieldTitle}"/>
+                <TextBlock x:Name="Memory" FontSize="12" Foreground="#62728A" HorizontalAlignment="Right"
+                           VerticalAlignment="Center" Margin="0,0,0,7" Text="{DynamicResource AutoSave}"/>
+            </Grid>
+            <TextBox x:Name="Ip" Tag="{DynamicResource IpExample}" AutomationProperties.Name="{DynamicResource PhoneIp}"/>
+            <Grid Margin="0,18,0,0">
+                <StackPanel x:Name="ConnectFields">
+                    <TextBlock Text="{DynamicResource ConnectionPort}" Style="{StaticResource FieldTitle}"/>
+                    <TextBox x:Name="Port" Tag="{DynamicResource ConnectionHint}" AutomationProperties.Name="{DynamicResource ConnectionPort}"/>
+                </StackPanel>
+                <Grid x:Name="PairFields" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="14"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource PairingPort}" Style="{StaticResource FieldTitle}"/>
+                        <TextBox x:Name="PairPort" Tag="{DynamicResource PairingHint}" AutomationProperties.Name="{DynamicResource PairingPort}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="{DynamicResource PairingCode}" Style="{StaticResource FieldTitle}"/>
+                        <TextBox x:Name="Code" Tag="{DynamicResource CodeHint}" AutomationProperties.Name="{DynamicResource PairingCode}" IsUndoEnabled="False"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+            </StackPanel>
+            <Grid x:Name="DevicePanel" Visibility="Collapsed" MinHeight="333">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="58"/>
+                    <RowDefinition Height="210"/>
+                    <RowDefinition Height="Auto" MinHeight="65"/>
+                </Grid.RowDefinitions>
+                <DockPanel VerticalAlignment="Center">
+                    <Button DockPanel.Dock="Right" x:Name="Refresh" Height="30" FontSize="13" FontWeight="Normal"
+                            Foreground="#175ACF" Background="#EEF4FF" ToolTip="{DynamicResource RefreshHint}" AutomationProperties.Name="{DynamicResource RefreshList}">
+                        <StackPanel Orientation="Horizontal" Margin="12,0">
+                            <Path Width="16" Height="16" Margin="0,0,5,0" VerticalAlignment="Center" Stroke="#175ACF"
+                                  Data="M13.7,6.5 A5.8,5.8 0 1 0 13.5,10.3 M13.7,2.4 L13.7,6.5 9.7,6.5"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" StrokeThickness="1.6"/>
+                            <TextBlock Text="{DynamicResource RefreshLabel}"/>
+                        </StackPanel>
+                    </Button>
+                    <TextBlock x:Name="DeviceSummary" VerticalAlignment="Center" Text="{DynamicResource LoadingDevices}" FontWeight="SemiBold"/>
+                </DockPanel>
+                <Grid Grid.Row="1">
+                    <ScrollViewer x:Name="DeviceScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  CanContentScroll="False" Focusable="False">
+                        <ItemsControl x:Name="DeviceRows" HorizontalContentAlignment="Stretch">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#F7F9FC" CornerRadius="9" Margin="0,0,0,7" Padding="12,0" Height="63">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <DockPanel>
+                                                    <Border x:Name="StateChip" Background="#EBEFF5" CornerRadius="4"
+                                                            Padding="6,2" Margin="8,0,0,0" DockPanel.Dock="Right">
+                                                        <TextBlock x:Name="StateText" FontSize="12" Foreground="#586B85" Text="{Binding Status}"/>
+                                                    </Border>
+                                                    <TextBlock FontWeight="SemiBold" Text="{Binding Model}" ToolTip="{Binding Model}"
+                                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                </DockPanel>
+                                                <TextBlock Margin="0,3,0,0" FontSize="13" Foreground="#536780"
+                                                           Text="{Binding Serial}" ToolTip="{Binding Serial}" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <Button Grid.Column="1" x:Name="RemoveDevice" MinWidth="55" Margin="13,0,0,0" Padding="12,0" Height="30" HorizontalAlignment="Right"
+                                                    FontSize="13" FontWeight="Normal" Content="{DynamicResource DisconnectLabel}" ToolTip="{Binding Serial}" Background="#FEEAE6"
+                                                    Foreground="#B4382C" AutomationProperties.Name="{Binding DisconnectName}"/>
+                                            <TextBlock Grid.Column="1" x:Name="Wired" Visibility="Collapsed" HorizontalAlignment="Right"
+                                                       Text="{Binding Type}" Foreground="#667996" VerticalAlignment="Center" FontSize="12" Margin="12,0,9,0"/>
+                                        </Grid>
+                                    </Border>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Online}" Value="True">
+                                            <Setter TargetName="StateChip" Property="Background" Value="#DCF4E9"/>
+                                            <Setter TargetName="StateText" Property="Foreground" Value="#126648"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding CanDisconnect}" Value="False">
+                                            <Setter TargetName="RemoveDevice" Property="Visibility" Value="Collapsed"/>
+                                            <Setter TargetName="RemoveDevice" Property="IsEnabled" Value="False"/>
+                                            <Setter TargetName="Wired" Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <StackPanel x:Name="EmptyList" VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <Path Stroke="#A0B2CF" StrokeThickness="2" HorizontalAlignment="Center" Margin="0,0,0,12"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Data="M4,1 H20 Q23,1 23,4 V34 Q23,37 20,37 H4 Q1,37 1,34 V4 Q1,1 4,1 M9,32 H15 M10,5 H14"/>
+                        <TextBlock x:Name="EmptyLabel" TextAlignment="Center" TextWrapping="Wrap" Text="{DynamicResource LoadingDevices}" Foreground="#62728A"/>
+                    </StackPanel>
+                </Grid>
+                <Border Grid.Row="2" x:Name="DeviceNotice" CornerRadius="8" Padding="12,8" Margin="0,6,0,0" Background="#F2F6FC">
+                    <TextBlock x:Name="DeviceStatus" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="13" Foreground="#4C607D"
+                               LineHeight="20" LineStackingStrategy="BlockLineHeight"/>
+                </Border>
+            </Grid>
+            <Grid x:Name="ReceivePanel" Visibility="Collapsed" MinHeight="333">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40"/>
+                    <RowDefinition Height="42"/>
+                    <RowDefinition Height="Auto" MinHeight="36"/>
+                    <RowDefinition Height="74"/>
+                    <RowDefinition Height="56"/>
+                    <RowDefinition Height="Auto" MinHeight="85"/>
+                </Grid.RowDefinitions>
+                <Grid Margin="0,5,0,0">
+                    <TextBlock Text="{DynamicResource AllowedPhone}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <CheckBox x:Name="AllowAllIp" Content="{DynamicResource AllowAll}" IsChecked="True" HorizontalAlignment="Right"
+                              VerticalContentAlignment="Center" Padding="5,0,0,0" FontSize="13" Foreground="#175ACF"
+                              Background="Transparent" Cursor="Hand" AutomationProperties.Name="{DynamicResource AllowAll}"/>
+                </Grid>
+                <TextBox Grid.Row="1" x:Name="AllowedIp" Height="42" Tag="{DynamicResource IpExample}" AutomationProperties.Name="{DynamicResource AllowedPhone}"/>
+                <TextBlock Grid.Row="2" VerticalAlignment="Bottom" Style="{StaticResource FieldTitle}" TextWrapping="Wrap" Text="{DynamicResource PcAddressHint}"/>
+                <Border Grid.Row="3" Background="#EEF4FD" CornerRadius="8" Padding="14,6,6,6">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  CanContentScroll="False" VerticalContentAlignment="Center">
+                        <TextBlock x:Name="ComputerIp" FontSize="15" Foreground="#194E9E" VerticalAlignment="Center"
+                                   FontWeight="SemiBold" Text="{DynamicResource WaitingForAddress}" TextWrapping="Wrap" Margin="0,0,6,0"
+                                   LineHeight="20" LineStackingStrategy="BlockLineHeight" AutomationProperties.Name="{DynamicResource PcAddress}"/>
+                    </ScrollViewer>
+                </Border>
+                <Button Grid.Row="4" x:Name="ReceiveButton" Content="{DynamicResource StartReceiving}" VerticalAlignment="Bottom"/>
+                <Border Grid.Row="5" CornerRadius="8" Background="#F2F6FC" Padding="12,6" Margin="0,10,0,0">
+                    <TextBlock x:Name="ReceiveStatus" FontSize="13" Foreground="#4C607D" TextWrapping="Wrap"
+                               VerticalAlignment="Center" LineHeight="20" LineStackingStrategy="BlockLineHeight"/>
+                </Border>
+            </Grid>
+        </StackPanel>
+        <Button x:Name="ActionButton" Margin="0,23,0,0" Content="{DynamicResource ConnectLabel}"/>
+        <Border x:Name="Notice" CornerRadius="8" Margin="0,16,0,0" Padding="12,11" MinHeight="64" Background="#F3F6FB">
+            <DockPanel>
+                <Grid Width="16" Height="16" VerticalAlignment="Top" Margin="0,3,9,0">
+                    <Ellipse Stroke="{Binding Foreground, ElementName=Status}" StrokeThickness="1.35"/>
+                    <Path x:Name="Mark" Stroke="{Binding Foreground, ElementName=Status}" StrokeThickness="1.6"
+                          StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                </Grid>
+                <TextBlock x:Name="Status" TextWrapping="Wrap" Foreground="#51627B" FontSize="13"
+                           LineHeight="21" LineStackingStrategy="BlockLineHeight"/>
+            </DockPanel>
+        </Border>
+    </StackPanel>
+</Window>
