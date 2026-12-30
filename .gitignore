@@ -1,0 +1,36 @@
+# Local state, device configuration and private keys
+*.user
+*.suo
+*.local
+.env
+.env.*
+.android/
+.signing/
+adbkey*
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pass
+*.pem
+*.key
+phone-ip.txt
+receive-ip.txt
+
+# IDE, build and test outputs
+.vs/
+.idea/
+.vscode/
+bin/
+obj/
+platform-tools*/
+*.pdb
+*.dll
+*.tmp
+*.log
+*.zip
+*.exe
+dist/*
+!dist/无线调试.exe
+Thumbs.db
+Desktop.ini
